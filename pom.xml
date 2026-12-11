@@ -116,7 +116,7 @@
         <resteasy-legacy.version>4.7.7.Final</resteasy-legacy.version>
         <resteasy.version>6.2.7.Final</resteasy.version>
         <resteasy.undertow.version>${resteasy.version}</resteasy.undertow.version>
-        <owasp.html.sanitizer.version>20240325.1</owasp.html.sanitizer.version>
+        <owasp.html.sanitizer.version>20260101.1</owasp.html.sanitizer.version>
         <slf4j.version>2.0.6</slf4j.version>
         <sun.istack.version>3.0.10</sun.istack.version>
         <sun.saaj.version>2.0.1</sun.saaj.version>
@@ -166,7 +166,8 @@
         <postgresql.version>16</postgresql.version>
         <aurora-postgresql.version>16.1</aurora-postgresql.version>
         <aws-jdbc-wrapper.version>2.3.1</aws-jdbc-wrapper.version>
-        <postgresql-jdbc.version>42.7.2</postgresql-jdbc.version>
+        <postgresql-jdbc.version>42.7.15</postgresql-jdbc.version>
+        <quarkus-http.version>5.3.4</quarkus-http.version>
         <mariadb.version>10.11</mariadb.version>
         <mariadb-jdbc.version>3.3.3</mariadb-jdbc.version>
         <mssql.version>2022-latest</mssql.version>
@@ -338,6 +339,28 @@
                 <groupId>com.fasterxml.jackson.datatype</groupId>
                 <artifactId>jackson-datatype-jsr310</artifactId>
                 <version>${fasterxml.jackson.core.version}</version>
+            </dependency>
+            <!-- CVE-2026-42198: override the pgjdbc version managed by the Quarkus BOM -->
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>${postgresql-jdbc.version}</version>
+            </dependency>
+            <!-- CVE-2024-12397: override the quarkus-http version managed by the Quarkus BOM -->
+            <dependency>
+                <groupId>io.quarkus.http</groupId>
+                <artifactId>quarkus-http-core</artifactId>
+                <version>${quarkus-http.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkus.http</groupId>
+                <artifactId>quarkus-http-http-core</artifactId>
+                <version>${quarkus-http.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkus.http</groupId>
+                <artifactId>quarkus-http-servlet</artifactId>
+                <version>${quarkus-http.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.google.guava</groupId>
